@@ -450,7 +450,7 @@ Key limitations include:
 
 __Government of British Columbia - VRI 2025 Forest Vegetation Composite Polygons__
 
-The VRI dataset provides forest inventory attributes used for reference mapping and planning-unit analysis.
+Forest vegetation data is sourced from the Government of British Columbia's Vegetation Resources Inventory (VRI). A locally maintained inventory dataset supports the spatial analysis and planning unit enrichment in ArcGIS Pro. The web application uses a separate visualization layer to provide interactive forestry context, while minimizing storage costs and preserving performance.
 
 Selected information includes:
 
