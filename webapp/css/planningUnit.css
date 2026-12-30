@@ -125,40 +125,56 @@
   ---------
 */
 
+.unit-status {
+    background: var(--badge-fill, var(--fog-100));
+    color: var(--badge-ink, var(--bark-900));
+    border-color: var(--app-border);
+}
+
+.unit-status::before {
+    content: "";
+    flex: none;
+    margin-right: 6px;
+    background: var(--badge-mark, var(--bark-500));
+    width: 4px;
+    height: 12px;
+    border-radius: 2px;
+}
+
 .unit-status[data-status="Proposed"] {
-    background: var(--fog-200);
-    border-color: #ccd5ce;
-    color: var(--bark-700);
+    --badge-mark: var(--unit-proposed);
+    --badge-fill: #F2ECF9;
+    --badge-ink: #573780;
 }
 
 .unit-status[data-status="Under Review"] {
-    background: #f7ecd8;
-    border-color: #e6c88d;
-    color: #785217;
+    --badge-mark: var(--unit-under-review);
+    --badge-fill: #FFF2D9;
+    --badge-ink: #75430B;
 }
 
 .unit-status[data-status="Approved"] {
-    background: #e0eef0;
-    border-color: #b4d2d7;
-    color: var(--pacific-700);
+    --badge-mark: var(--unit-approved);
+    --badge-fill: #DCF4ED;
+    --badge-ink: #005D50;
 }
 
 .unit-status[data-status="Active"] {
-    background: #e1eee6;
-    border-color: #bad3c3;
-    color: var(--forest-700);
+    --badge-mark: var(--unit-active);
+    --badge-fill: #E7EFFC;
+    --badge-ink: #1B4985;
 }
 
 .unit-status[data-status="Complete"] {
-    background: #e8eeea;
-    border-color: #c8d6cc;
-    color: var(--forest-900);
+    --badge-mark: var(--unit-complete);
+    --badge-fill: #E9EFF2;
+    --badge-ink: #374C56;
 }
 
 .unit-status[data-status="Deferred"] {
-    background: #eeeae6;
-    border-color: #d9cec5;
-    color: #67564a;
+    --badge-mark: var(--unit-deferred);
+    --badge-fill: #F9E9EF;
+    --badge-ink: #76334F;
 }
 
 /*

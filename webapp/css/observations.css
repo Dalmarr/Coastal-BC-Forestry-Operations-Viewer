@@ -108,26 +108,61 @@
 7b. Severity 
   ----------
 */
-.observation-severity[data-severity="Low"] {
-    background: var(--fog-100);
+.observation-severity {
+    background: var(--badge-fill, var(--fog-100));
+    color: var(--badge-ink, var(--bark-900));
     border-color: var(--app-border);
-    color: var(--moss-600);
 }
+
+.observation-severity::before {
+    content: "";
+    flex: none;
+    margin-right: 6px;
+    background: var(--badge-mark, var(--bark-500));
+    width: 9px;
+    height: 9px;
+}
+
+.observation-severity[data-severity="Low"] {
+    --badge-mark: var(--severity-low);
+    --badge-fill: #E7EFF4;
+    --badge-ink: #324E64;
+}
+
 .observation-severity[data-severity="Moderate"] {
-    background: #e7eff1;
-    border-color: #bfd2d6;
-    color: var(--pacific-700);
+    --badge-mark: var(--severity-moderate);
+    --badge-fill: #FFF3D6;
+    --badge-ink: #704707;
 }
+
 .observation-severity[data-severity="High"] {
-    background: #f7ead7;
-    border-color: #e7c48c;
-    color: #855a19;
+    --badge-mark: var(--severity-high);
+    --badge-fill: #FFECE3;
+    --badge-ink: #953306;
 }
+
 .observation-severity[data-severity="Critical"] {
-    background: #f7e2df;
-    border-color: #e4b5af;
-    color: #9d3f38;
+    --badge-mark: var(--severity-critical);
+    --badge-fill: #FCE7ED;
+    --badge-ink: #8B0C31;
 }
+
+.observation-severity[data-severity="Low"]::before {
+    border-radius: 50%;
+}
+
+/* Moderate keeps the square marker. */
+.observation-severity[data-severity="High"]::before {
+    width: 11px;
+    height: 10px;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.observation-severity[data-severity="Critical"]::before {
+    transform: rotate(45deg);
+    margin-right: 7px;
+}
+
 /*
   ---------
 7c. Status 
