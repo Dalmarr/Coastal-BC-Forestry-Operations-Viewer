@@ -14,7 +14,7 @@ The planning units, field reports, crews and schedules are simulated. The forest
 2. In the [viewer](https://dalmarr.github.io/Coastal-BC-Forestry-Operations-Viewer/webapp/), set **Planning Units → Priority** to **Critical**. Select **PU-006**. This 84.2 ha harvest plan is under review. With both observation filters clear, the card lets you step through nine reports.
 3. Zoom in and select the red diamond for **OBS-023**, a simulated stream crossing. Compare the point with the stream line. Use **Clear Filters** to restore the full map.
 
-## Why the stream distance matters
+## Explaining the stream distance
 
 A mapped stream crosses PU-006, so the unit card correctly reports **0 m**. The observation point is **159 m** from the nearest stream line in the same extract. A reviewer could check the recorded coordinates and the completeness of the mapped stream network before relying on the report.
 
@@ -38,7 +38,7 @@ A mapped stream crosses PU-006, so the unit card correctly reports **0 m**. The 
 
 </details>
 
-## Keeping forest detail where it matters
+## Keeping forest detail high, and credit usage low
 
 A 155 MB hosted Vegetation Resources Inventory (VRI) layer was consuming the project's ArcGIS Online storage credits. I switched to a provincial REST service during the redesign, then built a hybrid layer from the 2025 inventory.
 
