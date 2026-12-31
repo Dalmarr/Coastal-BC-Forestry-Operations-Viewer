@@ -1,20 +1,20 @@
-# Coastal BC Forestry Operations Viewer
+# 🌳 Coastal BC Forestry Operations Viewer
 
 An independent web GIS project demonstrating forestry-oriented spatial data
 management, hosted GIS services, dashboard development, and custom application
 development using the ArcGIS platform.
 
-[Live Web Application](https://dalmarr.github.io/Coastal-BC-Forestry-Operations-Viewer/webapp/)
+## [Live Web Application](https://dalmarr.github.io/Coastal-BC-Forestry-Operations-Viewer/webapp/)
 ![Live web application screenshot](images/application.png)
 
 ---
 
-[ArcGIS Dashboard](https://sqg.maps.arcgis.com/apps/dashboards/0630960a921a4c0a94dac14c3e672151#)
+## [ArcGIS Dashboard](https://sqg.maps.arcgis.com/apps/dashboards/0630960a921a4c0a94dac14c3e672151#)
 ![Dashboard](images/dashboard.png)
 
 ---
 
-[ArcGIS Online Web Map](https://sqg.maps.arcgis.com/apps/mapviewer/index.html?webmap=24aa3af7044247798c4ecf2d001fde60)
+## [ArcGIS Online Web Map](https://sqg.maps.arcgis.com/apps/mapviewer/index.html?webmap=24aa3af7044247798c4ecf2d001fde60)
 ![Web Map](images/web-map.png)
 
 The project combines public Government of British Columbia forest inventory,
@@ -66,7 +66,6 @@ Vancouver Island.
   - [Forest Roads](#forest-roads)
   - [Stream Network](#stream-network)
   - [Synthetic Operational Data](#synthetic-operational-data)
-- [Purpose](#purpose)
 
  ## Overview
 
@@ -444,11 +443,14 @@ Key limitations include:
 - authentication and role-based access are simplified for portfolio access;
 - the application is not intended for forestry, environmental, engineering, or land-management decision-making.
 
-## Vegetation Resources Inventory
+
+## Data Sources
+
+### Vegetation Resources Inventory
 
 __Government of British Columbia - VRI 2025 Forest Vegetation Composite Polygons__
 
-The VRI dataset provides forest inventory attributes used for reference mapping and planning-unit analysis.
+Forest vegetation data is sourced from the Government of British Columbia's Vegetation Resources Inventory (VRI). A locally maintained inventory dataset supports the spatial analysis and planning unit enrichment in ArcGIS Pro. The web application uses a separate visualization layer to provide interactive forestry context, while minimizing storage costs and preserving performance.
 
 Selected information includes:
 
