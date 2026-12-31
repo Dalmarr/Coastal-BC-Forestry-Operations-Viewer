@@ -1,3 +1,5 @@
+import { revealObservation } from "./animations.js";
+
 //Reference to the field observation layer
 let observationsLayer;
 
