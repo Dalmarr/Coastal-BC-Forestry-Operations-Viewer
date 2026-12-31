@@ -1,3 +1,5 @@
+@import "./detailRow.css";
+
 /*
   ---------------
 2. App shell 
@@ -43,23 +45,14 @@ calcite-navigation-logo {
     --calcite-navigation-logo-text-color: #c7d5cc;
 }
 
-#detailRow {
-    display: grid;
-    grid-template-columns: 1fr 1.4fr;
-    gap: var(--size-3);
-    align-items: stretch;
-    min-height: 0;
-    overflow: hidden;
-    padding: var(--size-3);
-    background: var(--fog-100);
-    border-bottom: 1px solid var(--app-border);
-}
-
+/* Keep the map steady when the selection or observation changes. */
 #workspace {
-  width: 100%;
-  height: 100%;
-  min-height: 0;
-  display: grid;
-  grid-template-rows: minmax(0, 3fr) minmax(0, 5fr);
-  overflow: hidden;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: min(37.5%, 16rem) minmax(0, 1fr);
+    overflow: hidden;
 }

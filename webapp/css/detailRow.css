@@ -1,0 +1,132 @@
+/* Shared layout and typography for the two records above the map. */
+#detailRow {
+    --detail-gap: clamp(0.25rem, 2vh - 0.5rem, 0.5rem);
+    --detail-inset: clamp(0.5rem, 1vw, 1rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    gap: var(--detail-inset);
+    min-height: 0;
+    overflow: hidden;
+    padding: var(--detail-gap) var(--detail-inset);
+    background: var(--fog-100);
+    border-bottom: 1px solid var(--app-border);
+}
+
+#detailRow > calcite-block {
+    box-sizing: border-box;
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+    overflow: auto;
+    border: 1px solid var(--app-border);
+    border-radius: var(--app-radius-md);
+    background: var(--app-surface);
+    box-shadow: var(--app-shadow-sm);
+    --calcite-block-border-color: transparent;
+    --calcite-block-header-background-color: var(--fog-50);
+    --calcite-block-heading-text-color: var(--forest-900);
+    --calcite-block-content-space: 0;
+}
+
+#unitDetails,
+#observationResults {
+    padding: var(--detail-gap) var(--detail-inset);
+}
+
+.unit-summary-header,
+.observation-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--detail-gap);
+}
+
+/* The Calcite block headings already identify the two record types. */
+.unit-eyebrow,
+.observation-eyebrow {
+    display: none;
+}
+
+.unit-id,
+.observation-id {
+    margin: 0;
+    color: var(--forest-950);
+    font-size: 1.25rem;
+    font-weight: 650;
+    line-height: 1.2;
+}
+
+.unit-badges,
+.observation-badges {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--detail-gap);
+}
+
+.unit-badge,
+.observation-badge {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.625rem;
+    padding: 2px 8px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.unit-activity,
+.unit-metric,
+.observation-type,
+.observation-metadata > div {
+    min-width: 0;
+    padding: var(--detail-gap) 0.5rem;
+    border: 1px solid var(--app-border);
+    border-radius: var(--app-radius-sm);
+    background: var(--fog-50);
+    overflow-wrap: anywhere;
+}
+
+.unit-activity-label,
+.unit-metric dt,
+.observation-metadata dt {
+    display: block;
+    margin: 0 0 0.125rem;
+    color: var(--bark-700);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.025em;
+    text-transform: uppercase;
+    line-height: 1.2;
+}
+
+.unit-activity-value,
+.unit-metric dd,
+.observation-type,
+.observation-metadata dd {
+    display: block;
+    margin: 0;
+    color: var(--bark-900);
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+/* One scroll area for both cards when there is too little width for two. */
+@media (max-width: 60rem) {
+    #detailRow {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: max-content max-content;
+        overflow-y: auto;
+    }
+
+    #detailRow > calcite-block {
+        overflow: visible;
+    }
+}
