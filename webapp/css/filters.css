@@ -31,10 +31,38 @@
 }
 
 .filter-footer {
+    box-sizing: border-box;
+    width: 100%;
     padding: var(--size-3);
 
     border-top: 1px solid var(--app-border);
     background: var(--fog-50);
+}
+
+/* Free up vertical space on laptops while keeping full-size controls. */
+@media (max-height: 52rem) {
+    #sidePanel calcite-panel {
+        --filter-gap: clamp(0.25rem, 5vh - 1.8rem, 0.75rem);
+        --calcite-panel-space: 0;
+        --calcite-panel-footer-space: 0;
+    }
+
+    #sidePanel .filter-block {
+        margin: 0 0.75rem var(--filter-gap);
+        --calcite-block-content-space: var(--filter-gap) 0.75rem;
+    }
+
+    #sidePanel .filter-block calcite-label {
+        --calcite-label-margin-bottom: 0;
+    }
+
+    #sidePanel .filter-block calcite-label + calcite-label {
+        margin-top: var(--filter-gap);
+    }
+
+    #sidePanel .filter-footer {
+        padding: var(--filter-gap) 0.75rem;
+    }
 }
 
 #clearFilters {
