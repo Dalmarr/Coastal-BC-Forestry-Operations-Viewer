@@ -62,9 +62,15 @@ mapView.addEventListener("arcgisViewClick", async event => {
             ? `${Number(a.Area_ha).toFixed(1)} ha`
             : "—";
 
-    const averageAge = a.Avg_Age_yr != null
-            ? `${Number(a.Avg_Age_yr).toFixed(0)} yr`
-            : "No VRI data";
+    // The original and enriched planning layers use different species field names.
+    const species = [a.Leading_Species, a.Lead_Species]
+        .find(value => typeof value === "string" && value.trim() !== "");
+
+    const age = a.Avg_Age_yr;
+    const averageAge = age != null && String(age).trim() !== ""
+        && Number.isFinite(Number(age)) && Number(age) >= 0
+        ? `${Number(age).toFixed(0)} yr`
+        : "Age unavailable";
 
     const nearestRoad = a.Nearest_Road_m != null
             ? `${Number(a.Nearest_Road_m).toFixed(0)} m`
@@ -119,7 +125,7 @@ mapView.addEventListener("arcgisViewClick", async event => {
 
             <div class="unit-metric unit-metric-wide">
                 <dt>Leading species</dt>
-                <dd>${a.Lead_Species ?? "No VRI data"}</dd>
+                <dd id="unitLeadingSpecies"></dd>
             </div>
 
             <div class="unit-metric">
@@ -136,6 +142,8 @@ mapView.addEventListener("arcgisViewClick", async event => {
 
     </div>
 `;
+    document.querySelector("#unitLeadingSpecies").textContent =
+        species?.trim() ?? "Species unavailable";
     revealPlanningUnit();
 
 
