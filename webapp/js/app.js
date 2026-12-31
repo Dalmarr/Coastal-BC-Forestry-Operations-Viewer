@@ -23,22 +23,45 @@ setupFilters(planningLayer, observationsLayer);
 setupObservations(observationsLayer);
 
 
-//Handle clicks on planning units
+// Use the cards for unit clicks, including clicks over a stream or road.
+// This only controls the local viewer. The saved web map stays unchanged.
+const view = mapView.view;
+view.popupEnabled = false;
+let selectionHighlight;
+let lastClick = 0;
+
 mapView.addEventListener("arcgisViewClick", async event => {
+    const click = ++lastClick;
+    view.closePopup();
 
-    //Check whether the user clicked a planning unit
-    const response = await mapView.hitTest(event.detail, {
-        include: [planningLayer]
+    const { results } = await mapView.hitTest(event.detail, {
+        include: [planningLayer, observationsLayer]
     });
+    if (click !== lastClick) return;
 
-    const hit = response.results.find(result => result.type === "graphic");
+    const graphicFor = layer => results.find(result =>
+        result.type === "graphic" && result.graphic.layer === layer
+    )?.graphic;
 
-    if (!hit) return;
+    const unit = graphicFor(planningLayer);
+    if (!unit) {
+        // Preserve the configured pop-ups for features outside planning units.
+        if (event.detail.mapPoint) {
+            try {
+                await view.openPopup({ location: event.detail.mapPoint, fetchFeatures: true });
+            } catch (error) {
+                // Opening or closing another popup cancels a pending open.
+                if (click === lastClick && error.name !== "AbortError") {
+                    console.warn("Could not open map popup", error);
+                }
+            }
+        }
+        return;
+    }
 
-
-    //Get the Object ID of the clicked planning unit
-    const objectId = hit.graphic.attributes[planningLayer.objectIdField];
-
+    const objectId = unit.attributes[planningLayer.objectIdField];
+    const selectedObservation = graphicFor(observationsLayer);
+    const observationId = selectedObservation?.attributes[observationsLayer.objectIdField];
 
     //Query the full planning unit record
     const query = planningLayer.createQuery();
@@ -49,7 +72,13 @@ mapView.addEventListener("arcgisViewClick", async event => {
 
     const result = await planningLayer.queryFeatures(query);
 
-    if (result.features.length === 0) return;
+    if (click !== lastClick || result.features.length === 0) return;
+
+    // A custom selection needs its own highlight when the popup is closed.
+    const layerView = await view.whenLayerView(planningLayer).catch(() => null);
+    if (click !== lastClick) return;
+    selectionHighlight?.remove();
+    selectionHighlight = layerView?.highlight(objectId);
 
 
     //Get the planning unit attributes
@@ -148,5 +177,5 @@ mapView.addEventListener("arcgisViewClick", async event => {
 
 
     //Load field observations related to the selected planning unit
-    await showRelatedObservations(unitId);
+    await showRelatedObservations(unitId, observationId);
 });

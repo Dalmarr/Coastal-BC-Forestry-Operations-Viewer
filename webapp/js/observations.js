@@ -7,6 +7,7 @@ let observationsLayer;
 //Store returned observations and track the current record
 let observations = [];
 let currentObservation = 0;
+let latestRequest = 0;
 
 
 //Set up the observation navigation buttons
@@ -37,7 +38,8 @@ export function setupObservations(layer) {
 
 
 //Query observations related to a selected planning unit
-export async function showRelatedObservations(unitId) {
+export async function showRelatedObservations(unitId, observationId) {
+    const request = ++latestRequest;
 
     const results = document.querySelector("#observationResults");
 
@@ -55,6 +57,7 @@ export async function showRelatedObservations(unitId) {
     query.where = `Related_Unit = '${unitId}'`;
 
     query.outFields = [
+        observationsLayer.objectIdField,
         "Obs_ID",
         "Obs_Type",
         "Severity",
@@ -69,8 +72,14 @@ export async function showRelatedObservations(unitId) {
     //Run the query and store the returned records
     const response = await observationsLayer.queryFeatures(query);
 
+    if (request !== latestRequest) return;
     observations = response.features;
-    currentObservation = 0;
+
+    // Match within the filtered results only. A polygon click starts at the first record.
+    const index = observationId == null ? -1 : observations.findIndex(
+        feature => feature.attributes[observationsLayer.objectIdField] === observationId
+    );
+    currentObservation = Math.max(0, index);
 
 
     //Handle planning units with no related observations
@@ -80,7 +89,7 @@ export async function showRelatedObservations(unitId) {
     }
 
 
-    //Show the observation navigation and first record
+    //Show the observation navigation and selected record
     navigation.hidden = false;
 
     showObservation();
