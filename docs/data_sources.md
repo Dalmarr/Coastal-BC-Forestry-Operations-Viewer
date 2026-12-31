@@ -1,5 +1,7 @@
 # Data Sources
 
+> [Hybrid VRI and field review](field-review.md) explains the current planning-unit summaries. The original `VRI_StudyArea_Web` extract documents the source workflow. The public viewer reads stored unit attributes independently of the reference overlay.
+
 This project uses a combination of authoritative Government of British Columbia spatial data and synthetic operational datasets created for portfolio and application-development purposes.
 
 The workflow follows a simplified enterprise GIS pattern:
@@ -223,7 +225,7 @@ These features support data governance, auditing, quality assurance, and future 
 
 ---
 
-## Final Publishing Architecture
+## Original Publishing Architecture
 
 ### Reference Layers
 

@@ -2,7 +2,6 @@
 import { setupFilters } from "./filters.js";
 import { setupObservations, showRelatedObservations } from "./observations.js";
 import { revealPlanningUnit } from "./animations.js";
-import { revealObservation } from "./animations.js";
 
 //Get the ArcGIS map component and wait for it to load
 const mapView = document.querySelector("#mapView");
@@ -24,22 +23,45 @@ setupFilters(planningLayer, observationsLayer);
 setupObservations(observationsLayer);
 
 
-//Handle clicks on planning units
+// Use the cards for unit clicks, including clicks over a stream or road.
+// This only controls the local viewer. The saved web map stays unchanged.
+const view = mapView.view;
+view.popupEnabled = false;
+let selectionHighlight;
+let lastClick = 0;
+
 mapView.addEventListener("arcgisViewClick", async event => {
+    const click = ++lastClick;
+    view.closePopup();
 
-    //Check whether the user clicked a planning unit
-    const response = await mapView.hitTest(event.detail, {
-        include: [planningLayer]
+    const { results } = await mapView.hitTest(event.detail, {
+        include: [planningLayer, observationsLayer]
     });
+    if (click !== lastClick) return;
 
-    const hit = response.results.find(result => result.type === "graphic");
+    const graphicFor = layer => results.find(result =>
+        result.type === "graphic" && result.graphic.layer === layer
+    )?.graphic;
 
-    if (!hit) return;
+    const unit = graphicFor(planningLayer);
+    if (!unit) {
+        // Preserve the configured pop-ups for features outside planning units.
+        if (event.detail.mapPoint) {
+            try {
+                await view.openPopup({ location: event.detail.mapPoint, fetchFeatures: true });
+            } catch (error) {
+                // Opening or closing another popup cancels a pending open.
+                if (click === lastClick && error.name !== "AbortError") {
+                    console.warn("Could not open map popup", error);
+                }
+            }
+        }
+        return;
+    }
 
-
-    //Get the Object ID of the clicked planning unit
-    const objectId = hit.graphic.attributes[planningLayer.objectIdField];
-
+    const objectId = unit.attributes[planningLayer.objectIdField];
+    const selectedObservation = graphicFor(observationsLayer);
+    const observationId = selectedObservation?.attributes[observationsLayer.objectIdField];
 
     //Query the full planning unit record
     const query = planningLayer.createQuery();
@@ -50,7 +72,13 @@ mapView.addEventListener("arcgisViewClick", async event => {
 
     const result = await planningLayer.queryFeatures(query);
 
-    if (result.features.length === 0) return;
+    if (click !== lastClick || result.features.length === 0) return;
+
+    // A custom selection needs its own highlight when the popup is closed.
+    const layerView = await view.whenLayerView(planningLayer).catch(() => null);
+    if (click !== lastClick) return;
+    selectionHighlight?.remove();
+    selectionHighlight = layerView?.highlight(objectId);
 
 
     //Get the planning unit attributes
@@ -63,9 +91,15 @@ mapView.addEventListener("arcgisViewClick", async event => {
             ? `${Number(a.Area_ha).toFixed(1)} ha`
             : "—";
 
-    const averageAge = a.Avg_Age_yr != null
-            ? `${Number(a.Avg_Age_yr).toFixed(0)} yr`
-            : "No VRI data";
+    // The original and enriched planning layers use different species field names.
+    const species = [a.Leading_Species, a.Lead_Species]
+        .find(value => typeof value === "string" && value.trim() !== "");
+
+    const age = a.Avg_Age_yr;
+    const averageAge = age != null && String(age).trim() !== ""
+        && Number.isFinite(Number(age)) && Number(age) >= 0
+        ? `${Number(age).toFixed(0)} yr`
+        : "Age unavailable";
 
     const nearestRoad = a.Nearest_Road_m != null
             ? `${Number(a.Nearest_Road_m).toFixed(0)} m`
@@ -120,7 +154,7 @@ mapView.addEventListener("arcgisViewClick", async event => {
 
             <div class="unit-metric unit-metric-wide">
                 <dt>Leading species</dt>
-                <dd>${a.Lead_Species ?? "No VRI data"}</dd>
+                <dd id="unitLeadingSpecies"></dd>
             </div>
 
             <div class="unit-metric">
@@ -137,9 +171,11 @@ mapView.addEventListener("arcgisViewClick", async event => {
 
     </div>
 `;
+    document.querySelector("#unitLeadingSpecies").textContent =
+        species?.trim() ?? "Species unavailable";
     revealPlanningUnit();
 
 
     //Load field observations related to the selected planning unit
-    await showRelatedObservations(unitId);
+    await showRelatedObservations(unitId, observationId);
 });

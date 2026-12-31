@@ -36,6 +36,18 @@ PROJECT DESIGN SYSTEM
     --bark-700: #4b5850;
     --bark-500: #6e7b73;
 
+    /* Web map symbols and dashboard categories */
+    --unit-proposed: #73509D;
+    --unit-under-review: #A46112;
+    --unit-approved: #007466;
+    --unit-active: #1F55A0;
+    --unit-complete: #52636C;
+    --unit-deferred: #974765;
+    --severity-low: #416078;
+    --severity-moderate: #B77906;
+    --severity-high: #D34B13;
+    --severity-critical: #A00F39;
+
     /* Application tokens */
     --app-header: var(--forest-950);
     --app-background: var(--fog-100);
